@@ -297,6 +297,8 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
 .explode.noframes{height:auto}
 .explode.noframes .explode-sticky{position:static;height:auto;grid-template-columns:1fr}
 .explode.noframes .stage{display:none}
+.explode.noframes .explode-copy{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 var(--gutter);align-items:start}
+.explode.noframes .explode-copy .spec{margin-top:0!important}
 .loadbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
 .loadbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s linear}
 
@@ -606,39 +608,42 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
 <section class="page" data-folio="07" data-label="Capstone — Robotic Arm" style="padding-bottom:0">
   <div class="kicker rv"><b>06</b> Senior capstone · in progress</div>
   <div class="year rv" data-d="1">2025—26</div>
-  <h2 class="rv" data-d="1">Five degrees<br>of freedom.</h2>
-  <p class="deck rv" data-d="2">A robotic arm with a quick-change tool head, fabricated entirely in house. The second joint carries the load, so it got a single-stage cycloidal reduction — seventeen lobes running against eighteen pins, printed in PETG.</p>
+  <h2 class="rv" data-d="1">Six degrees<br>of freedom.</h2>
+  <p class="deck rv" data-d="2">A six-axis desktop arm with a quick-change tool dock, every part modelled in OpenSCAD against a written spec and checked from renders. The three big joints share one printed cycloidal actuator: a NEMA&nbsp;23 driving two discs of seventeen lobes against eighteen pins, 17:1 in a single stage. A smaller copy of it turns the wrist. Rated for 1&nbsp;kg, with about 528&nbsp;mm of reach.</p>
 
   <div class="explode" id="explode">
     <div class="explode-sticky">
 
       <div class="explode-copy rv">
         <div class="spec">
-          <div class="spec-cap">J2 · Cycloidal drive</div>
+          <div class="spec-cap">J1&ndash;J3 &middot; Cycloidal actuator</div>
           <dl>
             <dt>Ratio</dt><dd>17:1, single stage</dd>
-            <dt>Lobes</dt><dd>17</dd>
-            <dt>Pins</dt><dd>18</dd>
-            <dt>Disc stack</dt><dd>90—100 mm</dd>
+            <dt>Lobes / pins</dt><dd>17 / 18, &Oslash;8 pins on 80 mm</dd>
+            <dt>Discs</dt><dd>2 &times; 8 mm, 1.5 mm eccentric, 180&deg; apart</dd>
+            <dt>Output</dt><dd>6 steel dowels, 2 &times; 6810 bearings</dd>
+            <dt>Envelope</dt><dd>&Oslash;124.5 &times; 61 mm</dd>
+            <dt>Drive</dt><dd>NEMA 23, sized for 20 N&middot;m stall</dd>
             <dt>Material</dt><dd>PETG, printed</dd>
             <dt>Model</dt><dd>Parametric, OpenSCAD</dd>
-            <dt>Status</dt><dd>Print validation</dd>
+            <!-- GUESS: status wording. The build folder shows design and checks done, no printed parts yet. -->
+            <dt>Status</dt><dd>Designed and checked in CAD &middot; build next</dd>
           </dl>
         </div>
         <div class="spec" style="margin-top:26px">
-          <div class="spec-cap">Firmware</div>
+          <div class="spec-cap">Controller &amp; firmware</div>
           <dl>
-            <dt>Size</dt><dd>~2,100 lines · 11 files</dd>
-            <dt>Control</dt><dd>Timer1 ISR motion</dd>
-            <dt>Safety</dt><dd>Latching fault manager</dd>
-            <dt>Link</dt><dd>Checksummed serial</dd>
-            <dt>Validation</dt><dd>1,000-cycle plan</dd>
+            <dt>Board</dt><dd>Arduino Mega 2560 on a custom carrier</dd>
+            <dt>Drivers</dt><dd>Six external step / dir</dd>
+            <dt>Motion</dt><dd>10 kHz Timer1 step ISR, trapezoid planner</dd>
+            <dt>Safety</dt><dd>Every move checked against joint limits and the table floor before it starts</dd>
+            <dt>Validation</dt><dd>60 / 60 test poses match the Python model, in emulation</dd>
           </dl>
         </div>
       </div>
 
       <div class="stage" id="stage">
-        <canvas id="seqCanvas" aria-label="Exploded view of the J2 cycloidal joint"></canvas>
+        <canvas id="seqCanvas" aria-label="Exploded view of the cycloidal joint actuator"></canvas>
         <div class="stage-fallback" id="stageFallback">
           <!-- Frames go in assets/seq/frame_0001.jpg … frame_0090.jpg. With none, the stage collapses. -->
           <span>Loading exploded view…</span>
@@ -646,16 +651,32 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
         </div>
 
         <div class="callout left" data-at="0.20" style="top:22%">
-          <b>Eccentric input</b>Drives the disc in orbit, one lobe per revolution
+          <b>Eccentric cam</b>Two lobes on 6802 bearings swing the discs in orbit, 180&deg; apart
         </div>
         <div class="callout right" data-at="0.48" style="top:44%">
           <b>Cycloidal disc</b>17 lobes against 18 pins — 17:1 in one stage
         </div>
         <div class="callout left" data-at="0.74" style="top:70%">
-          <b>Output carrier</b>Rollers pick the orbit off the disc as pure rotation
+          <b>Output carrier</b>Six steel dowels pick the orbit off the discs as pure rotation
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- Renders from the robot-arm-build folder (paper/figures/cover.png, dt_06_exploded.png). Swap for bench photos once parts are printed. -->
+  <div class="chapter" style="padding-bottom:clamp(40px,7vw,90px)">
+    <div class="col-media rv">
+      <div class="plate" style="aspect-ratio:1779/1389">
+        <img src="assets/gallery/arm-render.png" alt="CAD render of the six-axis arm: base, shoulder and elbow actuators, forearm, wrist and tool dock" style="object-fit:contain;transform:none" onerror="this.style.display='none'">
+      </div>
+      <div class="caption"><span>Full arm &middot; CAD render</span><span>Fig. 06</span></div>
+    </div>
+    <div class="col-media rv" data-d="2">
+      <div class="plate" style="aspect-ratio:1184/505">
+        <img src="assets/gallery/actuator-exploded.png" alt="Exploded view of the cycloidal actuator: NEMA 23, base plate, eccentric cam, two cycloid discs, output pins and carrier, 6810 bearings, cap" style="object-fit:contain;transform:none" onerror="this.style.display='none'">
+      </div>
+      <div class="caption"><span>Joint actuator &middot; exploded</span><span>Fig. 07</span></div>
     </div>
   </div>
 </section>
