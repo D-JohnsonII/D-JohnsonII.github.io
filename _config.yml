@@ -1,0 +1,8 @@
+# GitHub Pages builds this site with Jekyll. This file only keeps the raw
+# uploads in Picture/ off the public site. They stay in the repo; they just
+# aren't served at d-johnsonii.github.io/Picture/... any more.
+#
+# If you want a file from Picture/ on the page, make a web-sized copy in
+# assets/gallery/ and point index.html at that (see PHOTO-CHECKLIST.md).
+exclude:
+  - Picture

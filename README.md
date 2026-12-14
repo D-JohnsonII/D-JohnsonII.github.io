@@ -40,7 +40,9 @@ move hosts.
 |---|---|
 | `index.html` | The entire site |
 | `PHOTO-CHECKLIST.md` | Every photo, its filename, its shape |
-| `EXPLODED-VIEW-HOWTO.md` | Exporting CAD frames from SolidWorks / Inventor / Fusion |
+| [`EXPLODED-VIEW-HOWTO.md`](EXPLODED-VIEW-HOWTO.md) | Exporting CAD frames from OpenSCAD, SolidWorks, Inventor or Fusion |
+| `_config.yml` | Keeps `Picture/` off the public site |
+| `Picture/` | Raw uploads (phone photos, videos, PDFs). Kept in the repo, not published. The page only uses web-sized copies in `assets/` |
 
 ---
 

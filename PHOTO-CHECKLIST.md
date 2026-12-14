@@ -91,7 +91,7 @@ leave it transparent. The page colour becomes the background.
 
 `assets/seq/` wants `frame_0001.jpg` through `frame_0090.jpg`.
 Four digits, zero-padded. Export instructions are in
-EXPLODED-VIEW-HOWTO.md.
+[EXPLODED-VIEW-HOWTO.md](EXPLODED-VIEW-HOWTO.md).
 
 Whole sequence should total **under 5 MB**. If it's over, drop to 60
 frames and lower the quality — you won't see the difference while
