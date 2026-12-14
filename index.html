@@ -293,6 +293,10 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
   align-items:center;justify-content:center;border:1px dashed var(--rule);
   text-align:center;padding:26px;font-family:var(--f-mono);font-size:10.5px;
   line-height:1.9;color:var(--ink-soft)}
+/* no frames in assets/seq/: drop the scroll stage, keep the spec cards */
+.explode.noframes{height:auto}
+.explode.noframes .explode-sticky{position:static;height:auto;grid-template-columns:1fr}
+.explode.noframes .stage{display:none}
 .loadbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
 .loadbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s linear}
 
@@ -442,12 +446,13 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
     </div>
 
     <div class="col-media rv" data-d="2">
-      <!-- PRESS LINK 1 of 2 — paste the AL.com article URL between the quotes in href="" below -->
-      <a class="plate" href="#" target="_blank" rel="noopener" style="aspect-ratio:4/5">
-        <span class="press">Read the article &#8599;</span>
+      <!-- PRESS LINK 1 of 2 — no AL.com URL yet. When you have it, change this <figure> to
+           <a class="plate" href="ARTICLE-URL" target="_blank" rel="noopener" style="aspect-ratio:4/5">
+           and add <span class="press">Read the article &#8599;</span> as its first child. -->
+      <figure class="plate" style="aspect-ratio:4/5">
         <span class="missing">assets/gallery/racecar.jpg</span>
-        <img src="Picture/20230518_185234.jpg" alt="The completed Alabama A&amp;M Formula SAE car" onerror="this.style.display='none'">
-      </a>
+        <img src="assets/gallery/pitlane.jpg" alt="The completed Alabama A&amp;M Formula SAE car" onerror="this.style.display='none'">
+      </figure>
       <div class="caption"><span>AAMU Formula SAE · complete</span><span>Fig. 01</span></div>
     </div>
   </div>
@@ -482,7 +487,7 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
       <a class="plate" href="https://www.nasa.gov/learning-resources/nasa-human-exploration-rover-challenge/" target="_blank" rel="noopener" style="aspect-ratio:4/3">
         <span class="press">NASA HERC &#8599;</span>
         <span class="missing">assets/gallery/rover.jpg</span>
-        <img src="assets/gallery/shop.jpg" alt="The rover running the NASA Human Exploration Rover Challenge course" onerror="this.style.display='none'">
+        <img src="assets/gallery/rover.jpg" alt="The rover running the NASA Human Exploration Rover Challenge course" onerror="this.style.display='none'">
       </a>
       <div class="caption"><span>HERC course · Huntsville</span><span>Fig. 02</span></div>
     </div>
@@ -635,9 +640,8 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
       <div class="stage" id="stage">
         <canvas id="seqCanvas" aria-label="Exploded view of the J2 cycloidal joint"></canvas>
         <div class="stage-fallback" id="stageFallback">
-          <span>Drop the CAD frame sequence into<br>
-          <b>assets/seq/frame_0001.jpg</b> … <b>frame_0090.jpg</b><br>
-          and this becomes a scroll-driven exploded view.</span>
+          <!-- Frames go in assets/seq/frame_0001.jpg … frame_0090.jpg. With none, the stage collapses. -->
+          <span>Loading exploded view…</span>
           <span class="loadbar"><i id="loadFill"></i></span>
         </div>
 
@@ -720,6 +724,7 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
           <span class="missing">assets/gallery/manifold.jpg</span>
           <img src="assets/gallery/manifold.jpg" alt="Intake air manifold" onerror="this.style.display='none'">
         </figure>
+        <!-- Hidden until the photos exist. Add assets/gallery/arm.jpg and print.jpg, then uncomment.
         <figure class="plate">
           <span class="missing">assets/gallery/arm.jpg</span>
           <img src="assets/gallery/arm.jpg" alt="Robotic arm on the bench" onerror="this.style.display='none'">
@@ -728,6 +733,7 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
           <span class="missing">assets/gallery/print.jpg</span>
           <img src="assets/gallery/print.jpg" alt="Cycloidal disc, printed" onerror="this.style.display='none'">
         </figure>
+        -->
 
       </div>
       <span class="strip-hint">Scroll &#8594;</span>
@@ -836,7 +842,10 @@ a.plate:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
           if(fill) fill.style.width = (loaded/FRAMES*100)+'%';
           if(!ok){ ok = true; if(fb) fb.style.display='none'; size(); draw(); }
         };
-        im.onerror = function(){ loaded++; };
+        im.onerror = function(){
+          loaded++;
+          if(loaded === FRAMES && !ok) wrap.classList.add('noframes');
+        };
         im.src = name(i);
       })(i);
     }
